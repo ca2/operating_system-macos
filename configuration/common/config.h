@@ -18,6 +18,7 @@
 #define HAVE_SYS_MOUNT_H 1
 #define HAVE_SYS_PARAM_H 1
 #define HAVE_SYS_STAT_H 1
+#define HAVE_SIGNAL_H 1
 //#define HAVE_SYS_STATFS_H 1 (SYSMOUNT and SYSPARAM)
 #define HAVE_SYS_STATVFS_H 1
 #define HAVE_SYS_TIME_H 1
