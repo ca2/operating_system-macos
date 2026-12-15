@@ -149,13 +149,13 @@ namespace cross_windows
       if(operatingsystemwindowParent.m_eoperatingambient == ::windowing::e_operating_ambient_macos_impact_by_tag)
       {
          
-         pnsimpactParent = ns_window_get_impact_by_tag(pnswindow, operatingsystemwindowParent.m_window.m_ulla[1]);
+         pnsimpactParent = ns_window_get_impact_by_tag(pnswindow, (int) operatingsystemwindowParent.m_window.m_ulla[1]);
          
       }
       else if(operatingsystemwindowParent.m_eoperatingambient == ::windowing::e_operating_ambient_macos_impact2)
       {
          
-         pnsimpactParent = ns_window_get_impact_by_tag(pnswindow, operatingsystemwindowParent.m_window.m_ulla[1]);
+         pnsimpactParent = ns_window_get_impact_by_tag(pnswindow, (int) operatingsystemwindowParent.m_window.m_ulla[1]);
          
       }
 
@@ -170,7 +170,7 @@ namespace cross_windows
       else
       {
          
-         ns_acme_window * pnsacmewindow = pnswindow;
+         ns_acme_window * pnsacmewindow = (ns_acme_window *) pnswindow;
          
          NSRect bounds = [ pnswindow frame ];
          
@@ -424,7 +424,7 @@ void ns_tab_control_add_page(::appkit::ns_impact_t nsimpactTabControl,
       
    }
    
-   NSTabView * pnstabview = pnsimpactTabControl;
+   NSTabView * pnstabview = (NSTabView *) pnsimpactTabControl;
    
    NSTabViewItem * pnstabviewitem = [[NSTabViewItem alloc] initWithIdentifier:nil];
 
@@ -719,7 +719,7 @@ void ns_window_minimize(::appkit::ns_window_t nswindow)
       
    }
       
-   ns_acme_window * pnsacmewindow = pnswindow;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) pnswindow;
       
    if(pnsacmewindow != nil)
    {
@@ -754,7 +754,7 @@ void ns_window_enter_immersive_fullscreen(::appkit::ns_window_t nswindow)
    
    auto window = ns_window_from_ns_window_t(nswindow);
    
-   ns_acme_window * pnsacmewindow = window;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) window;
    
    if(pnsacmewindow != nil)
    {
@@ -773,7 +773,7 @@ void ns_window_exit_immersive_fullscreen(::appkit::ns_window_t nswindow)
    
    auto window = ns_window_from_ns_window_t(nswindow);
    
-   ns_acme_window * pnsacmewindow = window;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) window;
    
    if(pnsacmewindow != nil)
    {
@@ -1079,7 +1079,7 @@ NSView * ns_get_impact(::appkit::ns_impact_t nsimpact)
       
       auto pnswindow = ns_window_from_ns_window_t(nsimpact.ns_window());
       
-      auto pnsimpact = ns_window_get_impact_by_tag(pnswindow, nsimpact.m_uTag);
+      auto pnsimpact = ns_window_get_impact_by_tag(pnswindow, (int) nsimpact.m_uTag);
       
       return pnsimpact;
       
@@ -1105,7 +1105,7 @@ NSView *ns_get_impact(ns_acme_form_impact_controller * pformcontroller, ::uptr u
    
    auto pnswindow = pformcontroller.view.window;
 
-   auto pnsimpact = ns_window_get_impact_by_tag(pnswindow, uTag);
+   auto pnsimpact = ns_window_get_impact_by_tag(pnswindow, (int) uTag);
    
    return pnsimpact;
    
@@ -1396,7 +1396,7 @@ void ns_impact_enable_window(::appkit::ns_impact_t nsimpact, bool bEnable)
    if([pnsimpact isKindOfClass:[NSControl class]])
    {
       
-      NSControl * pnscontrol = pnsimpact;
+      NSControl * pnscontrol = (NSControl *) pnsimpact;
       
       [ pnscontrol setEnabled:bEnable ];
       
@@ -1428,7 +1428,7 @@ bool ns_impact_is_window_enabled(::appkit::ns_impact_t nsimpact)
    if([pnsimpact isKindOfClass:[NSControl class]])
    {
       
-      NSControl * pnscontrol = pnsimpact;
+      NSControl * pnscontrol = (NSControl *) pnsimpact;
       
       bool bEnabled = [ pnscontrol isEnabled ] != FALSE;
       
@@ -1672,7 +1672,7 @@ bool ns_window_is_in_immersive_fullscreen(::appkit::ns_window_t nswindow)
    
    auto window = ns_window_from_ns_window_t(nswindow);
    
-   ns_acme_window * pnsacmewindow = window;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) window;
    
    if(pnsacmewindow != nil)
    {
@@ -1690,7 +1690,7 @@ void ns_window_toggle_immersive_fullscreen(::appkit::ns_window_t nswindow)
    
    auto window = ns_window_from_ns_window_t(nswindow);
    
-   ns_acme_window * pnsacmewindow = window;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) window;
    
    if(pnsacmewindow != nil)
    {
@@ -1707,7 +1707,7 @@ void ns_window_set_mouse_cursor(::appkit::ns_window_t nswindow, ::enum_cursor ec
    
    auto pnswindow = ns_window_from_ns_window_t(nswindow);
    
-   ns_acme_window * pnsacmewindow = pnswindow;
+   ns_acme_window * pnsacmewindow = (ns_acme_window *) pnswindow;
    
    if(pnsacmewindow == nil)
    {
@@ -1742,7 +1742,7 @@ void ns_impact_set_mouse_cursor(::appkit::ns_impact_t nsimpact, ::enum_cursor ec
       
    }
    
-   ns_acme_impact * pnsacmeimpact = pnsimpact;
+   ns_acme_impact * pnsacmeimpact = (ns_acme_impact *) pnsimpact;
    
    if(pnsacmeimpact == nil)
    {
@@ -1767,7 +1767,7 @@ void ns_progress_bar_set_range(::appkit::ns_impact_t nsimpact, int iMinimum, int
       
    }
    
-   NSProgressIndicator * pnsprogressindicator = pnsimpact;
+   NSProgressIndicator * pnsprogressindicator = (NSProgressIndicator *) pnsimpact;
    
    if(pnsprogressindicator == nil)
    {
@@ -1795,7 +1795,7 @@ void ns_progress_bar_set_position(::appkit::ns_impact_t nsimpact, int iPosition)
       
    }
    
-   NSProgressIndicator * pnsprogressindicator = pnsimpact;
+   NSProgressIndicator * pnsprogressindicator = (NSProgressIndicator *) pnsimpact;
    
    if(pnsprogressindicator == nil)
    {
@@ -1822,7 +1822,7 @@ bool ns_check_box_is_checked(::appkit::ns_impact_t nsimpact)
       
    }
    
-   NSButton * pnsbutton = pnsimpact;
+   NSButton * pnsbutton = (NSButton *) pnsimpact;
    
    if(pnsbutton == nil)
    {
@@ -1859,7 +1859,7 @@ void ns_check_box_set_checked(::appkit::ns_impact_t nsimpact, bool checked)
       
    }
    
-   NSButton * pnsbutton = pnsimpact;
+   NSButton * pnsbutton = (NSButton *) pnsimpact;
    
    if(pnsbutton == nil)
    {

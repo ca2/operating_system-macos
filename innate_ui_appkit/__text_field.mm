@@ -297,6 +297,7 @@ void __text_field::__impact_release()
 {
  
    auto pnstextfield = (__bridge_transfer  NSTextField *)m_pNSTextField;
+   (void) pnstextfield;
    //m_pnsview = nil;
    
 }

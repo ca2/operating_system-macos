@@ -1081,21 +1081,21 @@ void node::shell_open(const ::file::path & path, const ::scoped_string & scopeds
       
       //psystem->defer_post_initial_request();
       
-      // auto prequest = create_newø < ::request >();
+      auto prequest = create_newø < ::request >();
       
-      // prequest->m_ecommand = e_aaa_command_application_start;
+      prequest->m_ecommand = e_command_none;
       
-      // prequest->m_bPreferSync = true;
+      //prequest->m_bPreferSync = true;
       
-      // prequest->m_strAppId = m_papplication->m_strAppId;
+      prequest->m_strAppId = m_papplication->m_strAppId;
 
-      // psystem->request(prequest);
+      psystem->post_request(prequest);
 
       //psystem->post_application_start();
       
       //psystem->m_papplication->
       
-      psystem->m_papplication->post_request(nullptr);
+      //psystem->m_papplication->post_request(prequest);
       
    }
 

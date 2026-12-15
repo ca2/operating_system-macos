@@ -36,6 +36,8 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
 
 @implementation ns_acme_impact
 
+@synthesize tag = _tag;
+
 
 - (id) initWithFrame: (NSRect) frame andBridge: (::appkit::acme_window_bridge *) pacmewindowbridge
 {
@@ -197,7 +199,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
    
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
  
    p->on_left_button_up(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    
@@ -255,7 +257,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
    
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
 
    p->on_mouse_move(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    
@@ -307,7 +309,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
 
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
 
    p->on_mouse_move(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    
@@ -343,7 +345,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
    
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
 
    p->on_left_button_down(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    
@@ -376,7 +378,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
 
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
 
    p->on_right_button_up(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    
@@ -409,7 +411,7 @@ NSCursor * e_cursor_to_ns_cursor(::enum_cursor ecursor);
 
    auto pressedButtons = [ NSEvent pressedMouseButtons ];
    
-   auto ebuttonstate = ns_pressed_buttons_to_e_button_state(pressedButtons);
+   auto ebuttonstate = ns_pressed_buttons_to_e_button_state((unsigned int) pressedButtons);
 
    p->on_right_button_down(ebuttonstate, xHost, yHost, xAbsolute, yAbsolute);
    

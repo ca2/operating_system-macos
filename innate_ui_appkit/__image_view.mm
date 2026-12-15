@@ -159,6 +159,7 @@ void __image_view::__impact_release()
 {
    
    auto pnsimageview = (__bridge_transfer NSImageView *) m_pNSImageView;
+   (void) pnsimageview;
  
    //m_pnsview = nil;
    
