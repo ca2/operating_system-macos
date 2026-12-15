@@ -1026,6 +1026,27 @@ void node::shell_open(const ::file::path & path, const ::scoped_string & scopeds
 //   }
 
    
+   void node::node_main()
+   {
+
+      auto psystem = system();
+
+      if (psystem->m_pfnImplement || psystem->is_console())
+      {
+
+         node_implement_main();
+
+         return;
+
+      }
+
+      on_start_system();
+
+      on_system_main();
+
+   }
+
+
    void node::_will_finish_launching()
    {
       

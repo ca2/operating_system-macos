@@ -118,6 +118,8 @@ namespace acme_macos
 //      void implement(::pointer < ::platform::node > & pnode, __pointer(class ::system) & psystem) override;
 
 
+      void node_main() override;
+
       void _will_finish_launching() override;
       void _did_finish_launching() override;
 
