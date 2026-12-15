@@ -14,6 +14,8 @@ bool ns_get_dark_mode();
 //void system_id_update(::platform::system * psystem, int iUpdate, long long iPayload);
 long long system_id_topic(::platform::system* psystem, int iId, long long llWparam, long long llLparam);
 
+bool ns_app_is_quitting();
+
 ::platform::system * application_system(::platform::application * papplication);
 
 //#import <Foundation/Foundation.h>
@@ -55,11 +57,16 @@ void ns_main_send(dispatch_block_t block);
 -(void)fetch_dark_mode
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    NSString *interfaceStyle = [NSUserDefaults.standardUserDefaults valueForKey:@"AppleInterfaceStyle"];
    
    int iDarkMode = [interfaceStyle isEqualToString:@"Dark"];
 
-   system_id_topic(application_system(m_papplication), id_get_operating_system_dark_mode_reply, iDarkMode, 0);
+   system_id_topic(m_psystem, id_get_operating_system_dark_mode_reply, iDarkMode, 0);
 
 }
 

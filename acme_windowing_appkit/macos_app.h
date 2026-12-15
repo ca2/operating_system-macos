@@ -43,6 +43,7 @@ class acme_window_bridge;
    NSMenu *                         m_menu;
 
    ::platform::application *              m_papplication;
+   ::platform::system *                   m_psystem;
    
    NSMutableArray *                       m_windowcontrollera;
    

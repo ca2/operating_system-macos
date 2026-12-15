@@ -16,6 +16,14 @@
 #include "acme/handler/command_handler.h"
 #include <Foundation/Foundation.h>
 #import <objc/runtime.h>
+#include <atomic>
+
+static std::atomic<bool> g_bNsAppQuitting{false};
+
+bool ns_app_is_quitting()
+{
+   return g_bNsAppQuitting.load();
+}
 
 void * impact_controller_association_id();
 
@@ -708,6 +716,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 -(void)show_about_box
 {
    
+   if (ns_app_is_quitting() || !m_papplication)
+   {
+      return;
+   }
+
    application_handle_command(m_papplication, "show_about_box", nullptr);
    
 }
@@ -716,6 +729,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 -(void)try_close_application
 {
    
+   if (ns_app_is_quitting() || !m_papplication)
+   {
+      return;
+   }
+
    application_handle_command(m_papplication, "try_close_application", nullptr);
    
 }
@@ -844,6 +862,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (void)applicationWillFinishLaunching:(NSNotification *)notification
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    //macos_calc_dark_mode();
    
    //[ NSApp setActivationPolicy:NSApplicationActivationPolicyRegular ];
@@ -853,10 +876,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
    m_pacmenotificationcallback = [ [ acme_notification_callback alloc ]  init ];
    
    m_pacmenotificationcallback->m_papplication = m_papplication;
+   m_pacmenotificationcallback->m_psystem = m_psystem;
   
    [m_pacmenotificationcallback fetch_dark_mode];
    
-   node_will_finish_launching(application_system(m_papplication));
+   node_will_finish_launching(m_psystem);
 
    NSAppleEventManager *appleEventManager = [NSAppleEventManager sharedAppleEventManager];
 
@@ -868,13 +892,18 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (void)applicationDidFinishLaunching:(NSNotification *)aNotification
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    m_bApplicationDidFinishLaunching = YES;
    m_bApplicationMenuUpdatePending = NO;
    
    // The complete main menu is installed synchronously before -run. Do not
    // replace it from this callback because AppKit may still be unwinding its
    // initial menu population.
-   node_did_finish_launching(application_system(m_papplication));
+   node_did_finish_launching(m_psystem);
 
    
    //set_apex_system_as_thread();
@@ -888,9 +917,14 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (BOOL)applicationShouldHandleReopen:(NSApplication *)sender hasVisibleWindows:(BOOL)flag
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return NO;
+   }
+
    //MessageBox(NULL, "applicationShouldHandleReopen", "applicationShouldHandleReopen", e_message_box_ok);
    
-   system_id_topic(application_system(m_papplication), id_app_activated, 0, 0);
+   system_id_topic(m_psystem, id_app_activated, 0, 0);
 
    return NO;
    
@@ -907,9 +941,14 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (BOOL)applicationOpenUntitledFile:(NSApplication *)sender
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return NO;
+   }
+
    //file_put_contents("/eco/001.txt", "applicationOpenUntitledFile");
    
-   system_on_open_untitled_file(application_system(m_papplication));
+   system_on_open_untitled_file(m_psystem);
    
    return YES;
    
@@ -920,10 +959,15 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (BOOL)application:(NSApplication *)sender openFile:(NSString *)filename
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return NO;
+   }
+
    //file_put_contents("/eco/002.txt", "applicationOpenFile");
    //file_put_contents("/eco/003.txt", [filename UTF8String]);
 
-   system_on_open_file(application_system(m_papplication), [filename UTF8String]);
+   system_on_open_file(m_psystem, [filename UTF8String]);
    
    return true;
    
@@ -934,6 +978,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (void)application:(NSApplication *)sender openFiles:(NSArray<NSString *> *)filenames
 {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    unsigned long ulCount = [filenames count];
    
    if(ulCount <= 0)
@@ -950,7 +999,7 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
       
       const char * psz = [[filenames objectAtIndex:ul] UTF8String];
       
-      system_on_open_file(application_system(m_papplication), psz);
+      system_on_open_file(m_psystem, psz);
       
       //psza[ul] = psz;
       
@@ -964,12 +1013,17 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 
 - (void)application:(NSApplication *)application open:(NSURL * )url
 {
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    //file_put_contents("/eco/006.txt", "open");
    //file_add_contents_raw("/eco/006.txt", [[url absoluteString] UTF8String]);
    
    //MessageBox(NULL, "application: openFile", "application: openFile", e_message_box_ok);
    
-   system_on_open_file(application_system(m_papplication), [[url absoluteString] UTF8String]);
+   system_on_open_file(m_psystem, [[url absoluteString] UTF8String]);
    
 }
 
@@ -977,12 +1031,17 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (BOOL)application:(id)sender
   openFileWithoutUI:(NSString *)filename;
 {
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return FALSE;
+   }
+
    //file_put_contents("/eco/007.txt", "openFileWithoutUI");
    //file_add_contents_raw("/eco/007.txt", [filename UTF8String]);
    
    //MessageBox(NULL, "application: openFile", "application: openFile", e_message_box_ok);
    
-   system_on_open_file(application_system(m_papplication), [filename UTF8String]);
+   system_on_open_file(m_psystem, [filename UTF8String]);
    
    return TRUE;
    
@@ -991,6 +1050,11 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 
 - (void)application:(NSApplication *)application openURLs:(NSArray<NSURL *> *)urls
 {
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    unsigned long ulCount = [urls count];
    
    if(ulCount <= 0)
@@ -1011,7 +1075,7 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
       
       //psza[ul] = psz;
       
-      system_on_open_file(application_system(m_papplication), psz);
+      system_on_open_file(m_psystem, psz);
       
       //free
       
@@ -1073,10 +1137,15 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
 - (void)handleGetURLEvent:(NSAppleEventDescriptor *)event
            withReplyEvent:(NSAppleEventDescriptor *)replyEvent {
    
+   if (ns_app_is_quitting() || !m_psystem)
+   {
+      return;
+   }
+
    // Extract the URL from the Apple event and handle it here.
    NSString* url = [[event paramDescriptorForKeyword:keyDirectObject] stringValue];
    
-   system_on_open_file(application_system(m_papplication), [url UTF8String]);
+   system_on_open_file(m_psystem, [url UTF8String]);
    
 }
 
@@ -1601,6 +1670,7 @@ void ns_apple_set_application_delegate(::platform::application * papplication, m
       NSApplication * application = [NSApplication sharedApplication];
       
       pappdelegate->m_papplication = papplication;
+      pappdelegate->m_psystem = application_system(papplication);
       
       [ application setDelegate: pappdelegate ];
       
@@ -2150,6 +2220,8 @@ void ns_app_run()
       
    }
    
+   g_bNsAppQuitting.store(false);
+
    ns_app_set_running(true);
    
    [application run];
@@ -2162,20 +2234,35 @@ void ns_app_run()
 void ns_app_post_quit()
 {
    
+   g_bNsAppQuitting.store(true);
+
    ns_main_post(^()
                 {
       
-      [ [ NSApplication sharedApplication ] stop:nil ];
-      //   NSEvent* event = [NSEvent otherEventWithType: NSApplicationDefined
-      //                                                        location: NSMakePoint(0,0)
-      //                                                  modifierFlags: 0
-      //                                                      timestamp: 0.0
-      //                                                   windowNumber: 0
-      //                                                        context: nil
-      //                                                        subtype: 0
-      //                                                          data1: 0
-      //                                                          data2: 0];
-      //                   [[ NSApplication sharedApplication ] postEvent: event atStart: FALSE];
+      NSApplication * application = [NSApplication sharedApplication];
+      macos_app * delegate = (macos_app *)application.delegate;
+      if (delegate != nil)
+      {
+         delegate->m_papplication = nullptr;
+         delegate->m_psystem = nullptr;
+         if (delegate->m_pacmenotificationcallback != nil)
+         {
+            delegate->m_pacmenotificationcallback->m_papplication = nullptr;
+            delegate->m_pacmenotificationcallback->m_psystem = nullptr;
+         }
+      }
+
+      [ application stop:nil ];
+      NSEvent * event = [NSEvent otherEventWithType:NSEventTypeApplicationDefined
+                                           location:NSMakePoint(0, 0)
+                                      modifierFlags:0
+                                          timestamp:0.0
+                                       windowNumber:0
+                                            context:nil
+                                            subtype:0
+                                              data1:0
+                                              data2:0];
+      [ application postEvent:event atStart:NO ];
       
    });
 }

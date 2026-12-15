@@ -76,41 +76,34 @@ namespace acme_macos
 
    bool path_system::is_symbolic_link(const ::scoped_string & scopedstrLink)
    {
-      
-      auto estatus = ns_symbolic_link_destination(nullptr, scopedstrLink);
-      
-      if(!estatus)
-      {
-         
-         return false;
-         
-      }
-      
-      return true;
-      
+
+      ::string strLink(scopedstrLink);
+
+      ::e_status estatus = ns_symbolic_link_destination(nullptr, strLink.c_str());
+
+      return estatus.succeeded();
+
    }
 
 
    ::file::path path_system::symbolic_link_destination(const scoped_string & scopedstrLink)
    {
-      
-      string strDestination;
-      
+
+      ::string strLink(scopedstrLink);
+
       char * pszDestination = nullptr;
-      
-      auto estatus = ns_symbolic_link_destination(&pszDestination,scopedstrLink);
-      
-      strDestination = ::string_from_strdup(pszDestination);
-      
-      if(!estatus)
+
+      ::e_status estatus = ns_symbolic_link_destination(&pszDestination, strLink.c_str());
+
+      if (estatus.failed())
       {
-         
+
          return "";
-         
+
       }
-      
-      return strDestination;
-      
+
+      return ::string_from_strdup(pszDestination);
+
    }
 
 

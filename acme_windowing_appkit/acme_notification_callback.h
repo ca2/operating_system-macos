@@ -16,6 +16,7 @@
 @public
 
    ::platform::application *               m_papplication;
+   ::platform::system *                    m_psystem;
    
 }
 
