@@ -545,7 +545,7 @@ void acme_defer_create_windowing_application_delegate(::platform::application * 
 
    //[self removeDialog:myWindowController];
 
-   return result;
+   return (int) result;
    
 }
 
@@ -614,7 +614,7 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
                   completionHandler:^(NSModalResponse returnCode)
            {
       NSInteger result =returnCode;
-      int iResult = result;
+      int iResult = (int) result;
       if(callbackHold)
       {
          callbackHold(iResult);
@@ -1211,21 +1211,21 @@ parentWindow: (NSWindow *) pnswindowParent andCallback: (const ::function< void(
    
    dispatch_async(dispatch_get_main_queue(), ^{
       
-      if(!m_bApplicationMenuUpdatePending || ![NSApp isRunning])
+      if(!self->m_bApplicationMenuUpdatePending || ![NSApp isRunning])
       {
          
          return;
          
       }
       
-      if(m_iMenuTrackingCount > 0)
+      if(self->m_iMenuTrackingCount > 0)
       {
          
          return;
          
       }
       
-      m_bApplicationMenuUpdatePending = NO;
+      self->m_bApplicationMenuUpdatePending = NO;
       
       [self application_menu_update];
       

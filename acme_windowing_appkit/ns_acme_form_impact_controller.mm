@@ -79,7 +79,7 @@ void ns_send_message(::appkit::ns_impact_t nswindow, ::user::enum_message emessa
        }
        else if([psubimpact isKindOfClass:[NSProgressIndicator class]])
        {
-          NSProgressIndicator *progress = psubimpact;
+          NSProgressIndicator *progress = (NSProgressIndicator *) psubimpact;
 //          NSProgressIndicator *progress = [[NSProgressIndicator alloc] init];
           //progress.customTag = 101;                // Solution 1: Identify in loops
           //progress.cppModelPointer = (void *)task;  // Solution 2: Map to C++ model
